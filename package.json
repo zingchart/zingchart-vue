@@ -33,7 +33,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
-    "@vitejs/plugin-vue": "^4.2.3",
+    "@vitejs/plugin-vue": "^6.1.1",
     "@vue/test-utils": "^2.4.11",
     "chai": "^4.2.0",
     "chai-fs": "^2.0.0",
