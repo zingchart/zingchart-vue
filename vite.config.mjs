@@ -1,8 +1,10 @@
-import { fileURLToPath, URL } from 'node:url'
+import { fileURLToPath } from 'node:url'
+import path from 'node:path'
 
 import { defineConfig } from 'vite'
-import path from 'path';
 import vue from '@vitejs/plugin-vue'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -14,13 +16,20 @@ export default defineConfig({
     },
     rollupOptions: {
       external: ['vue'],
+      // The bundled zingchart library uses direct eval; that is not ours to fix.
+      onwarn(warning, warn) {
+        if (warning.code === 'EVAL' && /node_modules[\\/]zingchart/.test(warning.id || warning.loc?.file || '')) return
+        warn(warning)
+      },
       output: [
         {
           format: 'cjs',
+          globals: { vue: 'Vue' },
         },
         {
           format: 'umd',
           name: 'zingchartVue3',
+          globals: { vue: 'Vue' },
         },
       ]
     },

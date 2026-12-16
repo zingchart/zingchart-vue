@@ -27,24 +27,23 @@
     "vue"
   ],
   "dependencies": {
-    "vue": "3.3.2",
+    "vue": "^3.5.47",
     "zingchart": "latest",
     "zingchart-constants": "github:zingchart/zingchart-constants#master"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",
     "@vitejs/plugin-vue": "^4.2.3",
-    "@vue/cli-service": "^3.12.1",
-    "@vue/test-utils": "^2.6.0",
+    "@vue/test-utils": "^2.4.11",
     "chai": "^4.2.0",
     "chai-fs": "^2.0.0",
-    "commitizen": "^4.1.2",
-    "cz-conventional-changelog": "^3.2.0",
+    "commitizen": "^6.1.0",
+    "cz-conventional-changelog": "^3.0.1",
     "jsdom": "^29.1.1",
-    "mocha": "^7.2.0",
+    "mocha": "^12.0.3",
     "prettier": "^1.19.1",
-    "vite": "^4.3.5",
-    "vitest": "^0.34.6"
+    "vite": "^8.4.4",
+    "vitest": "^4.1.12"
   },
   "files": [
     "dist"
