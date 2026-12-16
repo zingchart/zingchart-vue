@@ -8,9 +8,11 @@
     "build": "vite build",
     "preview": "vite preview",
     "commit": "git-cz",
-    "test": "mocha --config=./.configs/.mocharc.js",
+    "test": "mocha --config=./.configs/.mocharc.js && vitest run",
     "release-notes": "conventional-changelog -p angular -o CHANGELOG.md",
-    "release-notes-all": "conventional-changelog -p angular -i CHANGELOG.md -s -r 0"
+    "release-notes-all": "conventional-changelog -p angular -i CHANGELOG.md -s -r 0",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test"
   },
   "main": "dist/zingchartVue3.cjs.min.js",
   "engines": {
@@ -30,15 +32,19 @@
     "zingchart-constants": "github:zingchart/zingchart-constants#master"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@vitejs/plugin-vue": "^4.2.3",
     "@vue/cli-service": "^3.12.1",
+    "@vue/test-utils": "^2.6.0",
     "chai": "^4.2.0",
     "chai-fs": "^2.0.0",
     "commitizen": "^4.1.2",
     "cz-conventional-changelog": "^3.2.0",
+    "jsdom": "^29.1.1",
     "mocha": "^7.2.0",
     "prettier": "^1.19.1",
-    "vite": "^4.3.5"
+    "vite": "^4.3.5",
+    "vitest": "^0.34.6"
   },
   "files": [
     "dist"
