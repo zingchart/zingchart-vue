@@ -62,5 +62,9 @@
     "rules": {
       "no-console": "off"
     }
+  },
+  "overrides": {
+    "glob": "^15.0.5",
+    "minimatch": "^11.0.13"
   }
 }
